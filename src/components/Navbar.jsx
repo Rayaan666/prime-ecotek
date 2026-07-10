@@ -7,6 +7,7 @@ const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const preventNavigation = (event) => event.preventDefault();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -33,7 +34,7 @@ const Navbar = () => {
     >
       <div className="container mx-auto px-6 md:px-12 flex justify-between items-center">
         {/* Logo */}
-        <Link to="/" className="flex items-center z-50" aria-label="Prime Ecotek home">
+        <Link to="/" onClick={preventNavigation} className="flex items-center z-50" aria-label="Prime Ecotek home">
           <img
             src="/logo.png"
             alt="Prime Ecotek"
@@ -47,6 +48,7 @@ const Navbar = () => {
             <Link
               key={link.name}
               to={link.path}
+              onClick={preventNavigation}
               className={`text-sm font-medium uppercase tracking-wider transition-colors hover:text-primary ${
                 location.pathname === link.path
                   ? 'text-primary'
@@ -58,6 +60,7 @@ const Navbar = () => {
           ))}
           <Link
             to="/contact"
+            onClick={preventNavigation}
             className="px-6 py-2 bg-primary hover:bg-stone-800 text-white font-medium rounded text-sm uppercase tracking-wider transition-all duration-300 shadow-[0_12px_30px_rgba(111,83,55,0.22)]"
           >
             Get a Quote
@@ -85,7 +88,10 @@ const Navbar = () => {
                 <Link
                   key={link.name}
                   to={link.path}
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  onClick={(event) => {
+                    preventNavigation(event);
+                    setIsMobileMenuOpen(false);
+                  }}
                   className={`text-2xl font-heading font-semibold uppercase tracking-wider transition-colors hover:text-primary ${
                     location.pathname === link.path ? 'text-primary' : 'text-light'
                   }`}

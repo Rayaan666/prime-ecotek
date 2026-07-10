@@ -26,7 +26,7 @@ const Contact = () => {
             className="p-8 glass rounded-2xl"
           >
             <h3 className="text-2xl font-heading font-semibold text-white mb-6">Send us a message</h3>
-            <form className="space-y-6">
+            <form className="space-y-6" onSubmit={(event) => event.preventDefault()}>
               <div>
                 <label className="block text-sm font-medium text-stone-600 mb-2">Full Name</label>
                 <input type="text" className="w-full bg-dark-card border border-stone-300 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors" />
@@ -39,7 +39,7 @@ const Contact = () => {
                 <label className="block text-sm font-medium text-stone-600 mb-2">Message</label>
                 <textarea rows="5" className="w-full bg-dark-card border border-stone-300 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors"></textarea>
               </div>
-              <button className="w-full px-6 py-4 bg-primary hover:bg-stone-800 text-dark font-medium rounded flex items-center justify-center gap-2 uppercase tracking-wider transition-all duration-300 shadow-[0_16px_36px_rgba(111,83,55,0.24)]">
+              <button type="button" className="w-full px-6 py-4 bg-primary hover:bg-stone-800 text-dark font-medium rounded flex items-center justify-center gap-2 uppercase tracking-wider transition-all duration-300 shadow-[0_16px_36px_rgba(111,83,55,0.24)]">
                 Send Message <Send size={18} />
               </button>
             </form>

@@ -6,6 +6,7 @@ import { ArrowRight, Droplets, Wind, Wrench, Sparkles, PhoneCall, CheckCircle, Q
 const Home = () => {
   const { scrollYProgress } = useScroll();
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '50%']);
+  const preventNavigation = (event) => event.preventDefault();
   const featuredServices = [
     { icon: Wrench, title: 'Plumbing Services', desc: 'Leak repairs, blocked drain clearing, pipe replacement, water heater support, and fixture installation.', image: '/home/1.png' },
     { icon: Wind, title: 'AC Maintenance', desc: 'Preventive AC servicing, cooling checks, filter cleaning, gas checks, and fast repair visits.', image: '/home/2.png' },
@@ -204,10 +205,10 @@ const Home = () => {
               initial={false}
               className="flex flex-wrap gap-3 mb-4 md:gap-4 md:mb-10"
             >
-              <Link to="/contact" className="px-8 py-4 bg-primary hover:bg-stone-800 text-white font-medium rounded text-sm uppercase tracking-wider transition-all duration-300 shadow-[0_16px_36px_rgba(111,83,55,0.24)] flex items-center gap-2">
+              <Link to="/contact" onClick={preventNavigation} className="px-8 py-4 bg-primary hover:bg-stone-800 text-white font-medium rounded text-sm uppercase tracking-wider transition-all duration-300 shadow-[0_16px_36px_rgba(111,83,55,0.24)] flex items-center gap-2">
                 Get a Free Quote <ArrowRight size={18} />
               </Link>
-              <a href="tel:+97141234567" className="px-8 py-4 bg-transparent border border-stone-300 hover:border-primary hover:bg-primary text-white font-medium rounded text-sm uppercase tracking-wider transition-all duration-300 flex items-center gap-2 hover:shadow-[0_16px_36px_rgba(111,83,55,0.24)]">
+              <a href="tel:+97141234567" onClick={preventNavigation} className="px-8 py-4 bg-transparent border border-stone-300 hover:border-primary hover:bg-primary text-white font-medium rounded text-sm uppercase tracking-wider transition-all duration-300 flex items-center gap-2 hover:shadow-[0_16px_36px_rgba(111,83,55,0.24)]">
                 <PhoneCall size={18} /> Call Now
               </a>
             </motion.div>
@@ -268,7 +269,7 @@ const Home = () => {
                   </div>
                 ))}
               </div>
-              <Link to="/about" className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-primary transition-all duration-300 hover:gap-4">
+              <Link to="/about" onClick={preventNavigation} className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-primary transition-all duration-300 hover:gap-4">
                 More about us <ArrowRight size={16} />
               </Link>
             </div>
@@ -354,7 +355,7 @@ const Home = () => {
                 Complete Property Maintenance <br/> Services in Dubai
               </h3>
             </div>
-            <Link to="/services" className="text-light hover:text-primary transition-colors flex items-center gap-2 uppercase tracking-wider text-sm">
+            <Link to="/services" onClick={preventNavigation} className="text-light hover:text-primary transition-colors flex items-center gap-2 uppercase tracking-wider text-sm">
               View All Services <ArrowRight size={18} />
             </Link>
           </div>
@@ -405,7 +406,7 @@ const Home = () => {
                   </div>
                   <h4 className="mb-4 text-3xl md:text-4xl font-heading font-semibold text-light transition-colors duration-300 group-hover:text-primary">{service.title}</h4>
                   <p className="text-lg text-stone-600 leading-relaxed mb-6 max-w-xl">{service.desc}</p>
-                  <Link to="/services" className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-stone-700 transition-all duration-300 group-hover:text-primary">
+                  <Link to="/services" onClick={preventNavigation} className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-stone-700 transition-all duration-300 group-hover:text-primary">
                     Learn more <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
                   </Link>
                 </div>
@@ -633,10 +634,10 @@ const Home = () => {
             <span>Painting Services Dubai</span>
           </motion.div>
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeIn} className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Link to="/contact" className="inline-flex items-center justify-center gap-3 bg-primary px-9 py-4 font-heading text-sm font-bold uppercase tracking-widest text-white shadow-[0_18px_42px_rgba(220,38,38,0.28)] transition-colors hover:bg-white hover:text-primary">
+            <Link to="/contact" onClick={preventNavigation} className="inline-flex items-center justify-center gap-3 bg-primary px-9 py-4 font-heading text-sm font-bold uppercase tracking-widest text-white shadow-[0_18px_42px_rgba(220,38,38,0.28)] transition-colors hover:bg-white hover:text-primary">
               Get a Free Quote <ArrowRight size={18} />
             </Link>
-            <a href="tel:+97141234567" className="inline-flex items-center justify-center gap-3 border border-white/35 px-9 py-4 font-heading text-sm font-bold uppercase tracking-widest text-white transition-colors hover:border-primary hover:text-primary">
+            <a href="tel:+97141234567" onClick={preventNavigation} className="inline-flex items-center justify-center gap-3 border border-white/35 px-9 py-4 font-heading text-sm font-bold uppercase tracking-widest text-white transition-colors hover:border-primary hover:text-primary">
               <PhoneCall size={18} /> Call Prime Ecotek
             </a>
           </motion.div>

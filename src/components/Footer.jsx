@@ -3,9 +3,7 @@ import { ArrowUp, Mail, Phone, MapPin } from 'lucide-react';
 import { FaFacebook, FaTwitter, FaLinkedin, FaInstagram } from 'react-icons/fa';
 
 const Footer = () => {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const preventNavigation = (event) => event.preventDefault();
 
   return (
     <footer className="bg-dark-card border-t border-stone-300/50 pt-8 pb-8 relative overflow-hidden">
@@ -16,7 +14,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-8">
           {/* Company Info */}
           <div>
-            <Link to="/" className="inline-flex items-center mb-2" aria-label="Prime Ecotek home">
+            <Link to="/" onClick={preventNavigation} className="inline-flex items-center mb-2" aria-label="Prime Ecotek home">
               <img
                 src="/logo.png"
                 alt="Prime Ecotek"
@@ -27,16 +25,16 @@ const Footer = () => {
               Trusted company in Dubai for plumbing, AC maintenance, soft cleaning, deep cleaning, and painting services for homes and businesses.
             </p>
             <div className="flex gap-4">
-              <a href="#" className="w-10 h-10 rounded bg-dark flex items-center justify-center text-stone-600 hover:bg-primary hover:text-white transition-colors shadow-sm">
+              <a href="#" onClick={preventNavigation} className="w-10 h-10 rounded bg-dark flex items-center justify-center text-stone-600 hover:bg-primary hover:text-white transition-colors shadow-sm">
                 <FaFacebook size={18} />
               </a>
-              <a href="#" className="w-10 h-10 rounded bg-dark flex items-center justify-center text-stone-600 hover:bg-primary hover:text-white transition-colors shadow-sm">
+              <a href="#" onClick={preventNavigation} className="w-10 h-10 rounded bg-dark flex items-center justify-center text-stone-600 hover:bg-primary hover:text-white transition-colors shadow-sm">
                 <FaTwitter size={18} />
               </a>
-              <a href="#" className="w-10 h-10 rounded bg-dark flex items-center justify-center text-stone-600 hover:bg-primary hover:text-white transition-colors shadow-sm">
+              <a href="#" onClick={preventNavigation} className="w-10 h-10 rounded bg-dark flex items-center justify-center text-stone-600 hover:bg-primary hover:text-white transition-colors shadow-sm">
                 <FaLinkedin size={18} />
               </a>
-              <a href="#" className="w-10 h-10 rounded bg-dark flex items-center justify-center text-stone-600 hover:bg-primary hover:text-white transition-colors shadow-sm">
+              <a href="#" onClick={preventNavigation} className="w-10 h-10 rounded bg-dark flex items-center justify-center text-stone-600 hover:bg-primary hover:text-white transition-colors shadow-sm">
                 <FaInstagram size={18} />
               </a>
             </div>
@@ -48,7 +46,7 @@ const Footer = () => {
             <ul className="space-y-3">
               {['Home', 'About Us', 'Our Services', 'Portfolio', 'Latest News', 'Contact'].map((item) => (
                 <li key={item}>
-                  <Link to={item === 'Home' ? '/' : `/${item.toLowerCase().replace(' ', '-')}`} className="text-stone-600 hover:text-primary transition-colors flex items-center gap-2">
+                  <Link to={item === 'Home' ? '/' : `/${item.toLowerCase().replace(' ', '-')}`} onClick={preventNavigation} className="text-stone-600 hover:text-primary transition-colors flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
                     {item}
                   </Link>
@@ -69,7 +67,7 @@ const Footer = () => {
                 'Painting Services'
               ].map((service) => (
                 <li key={service}>
-                  <Link to="/services" className="text-stone-600 hover:text-primary transition-colors flex items-center gap-2">
+                  <Link to="/services" onClick={preventNavigation} className="text-stone-600 hover:text-primary transition-colors flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
                     {service}
                   </Link>
@@ -104,7 +102,7 @@ const Footer = () => {
             &copy; {new Date().getFullYear()} Prime Ecotek. All rights reserved.
           </p>
           <button 
-            onClick={scrollToTop}
+            type="button"
             className="w-10 h-10 rounded bg-dark flex items-center justify-center text-stone-600 hover:bg-primary hover:text-white transition-all hover:-translate-y-1 shadow-sm"
           >
             <ArrowUp size={20} />
