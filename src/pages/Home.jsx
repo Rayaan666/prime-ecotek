@@ -154,6 +154,8 @@ const Home = () => {
             src="/home/hero.png"
             alt=""
             aria-hidden="true"
+            fetchPriority="high"
+            decoding="async"
             className="absolute inset-0 h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-[#071014]/62"></div>
@@ -174,7 +176,7 @@ const Home = () => {
               id="home-hero-title"
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.2 }}
+              transition={{ duration: 0.45 }}
               className="text-4xl sm:text-5xl md:text-7xl font-heading font-bold text-white leading-tight mb-8 max-w-5xl"
             >
               Plumbing, AC Maintenance, Cleaning & Painting Services in <span className="text-gradient-primary">Dubai</span>
@@ -183,7 +185,7 @@ const Home = () => {
             <motion.p 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 1, delay: 0.5 }}
+              transition={{ duration: 0.35, delay: 0.05 }}
               className="text-lg md:text-xl text-white/85 mb-8 max-w-3xl leading-relaxed"
             >
               Prime Ecotek provides reliable plumbing repairs, AC servicing, soft cleaning, deep cleaning, and professional painting for villas, apartments, offices, and commercial spaces across Dubai.
@@ -192,7 +194,7 @@ const Home = () => {
             <motion.ul
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 1, delay: 0.65 }}
+              transition={{ duration: 0.35, delay: 0.08 }}
               className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-10 max-w-5xl"
               aria-label="Prime Ecotek service benefits"
             >
@@ -207,7 +209,7 @@ const Home = () => {
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.8 }}
+              transition={{ duration: 0.35, delay: 0.1 }}
               className="flex flex-wrap gap-4 mb-10"
             >
               <Link to="/contact" className="px-8 py-4 bg-primary hover:bg-stone-800 text-white font-medium rounded text-sm uppercase tracking-wider transition-all duration-300 shadow-[0_16px_36px_rgba(111,83,55,0.24)] flex items-center gap-2">
@@ -227,7 +229,7 @@ const Home = () => {
         {/* Scroll Indicator */}
         <motion.div 
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5, duration: 1 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+          className="absolute bottom-10 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 md:flex"
         >
           <span className="text-xs uppercase tracking-widest text-white/70">Scroll</span>
           <div className="w-[1px] h-12 bg-stone-300 relative overflow-hidden">
@@ -349,8 +351,7 @@ const Home = () => {
       <section className="relative pt-14 pb-20">
         <div className="absolute right-0 top-1/2 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[150px] pointer-events-none"></div>
         <div className="container mx-auto px-6 md:px-12">
-          <motion.div 
-            initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeIn}
+          <div
             className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6"
           >
             <div className="max-w-2xl">
@@ -362,13 +363,12 @@ const Home = () => {
             <Link to="/services" className="text-light hover:text-primary transition-colors flex items-center gap-2 uppercase tracking-wider text-sm">
               View All Services <ArrowRight size={18} />
             </Link>
-          </motion.div>
+          </div>
 
           <div className="space-y-10">
             {featuredServices.map((service, i) => (
-              <motion.div 
+              <div
                 key={i}
-                initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeIn}
                 className={`group relative grid grid-cols-1 lg:grid-cols-[0.92fr_1.08fr] items-center gap-8 border-b border-stone-300/70 pb-10 transition-all duration-500 hover:border-primary/50 ${
                   i % 2 === 1 ? 'lg:grid-cols-[1.08fr_0.92fr]' : ''
                 }`}
@@ -381,6 +381,8 @@ const Home = () => {
                     <img
                       src={service.image}
                       alt={service.title}
+                      loading="lazy"
+                      decoding="async"
                       className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   ) : (
@@ -413,7 +415,7 @@ const Home = () => {
                     Learn more <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
                   </Link>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
