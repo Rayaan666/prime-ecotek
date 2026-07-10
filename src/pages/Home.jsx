@@ -147,7 +147,7 @@ const Home = () => {
         {JSON.stringify(localBusinessSchema)}
       </script>
       {/* HERO SECTION */}
-      <section className="relative min-h-screen flex items-center overflow-hidden pt-28 pb-16" aria-labelledby="home-hero-title">
+      <section className="relative flex min-h-[82svh] items-center overflow-hidden pt-24 pb-8 md:min-h-screen md:pt-28 md:pb-16" aria-labelledby="home-hero-title">
         {/* Background elements */}
         <motion.div style={{ y }} className="absolute inset-0 z-0">
           <img
@@ -165,7 +165,7 @@ const Home = () => {
 
         <div className="container mx-auto px-6 md:px-12 relative z-10">
           <div className="max-w-6xl">
-            <motion.div initial="hidden" animate="visible" variants={fadeIn}>
+            <motion.div initial={false}>
               <p className="text-primary font-heading uppercase tracking-[0.2em] font-semibold mb-4 flex items-center gap-4 text-sm md:text-base">
                 <span className="w-12 h-[2px] bg-primary"></span>
                 Dubai Home & Commercial Maintenance Experts
@@ -174,28 +174,22 @@ const Home = () => {
             
             <motion.h1 
               id="home-hero-title"
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45 }}
-              className="text-4xl sm:text-5xl md:text-7xl font-heading font-bold text-white leading-tight mb-8 max-w-5xl"
+              initial={false}
+              className="text-3xl sm:text-5xl md:text-7xl font-heading font-bold text-white leading-tight mb-5 md:mb-8 max-w-5xl"
             >
               Plumbing, AC Maintenance, Cleaning & Painting Services in <span className="text-gradient-primary">Dubai</span>
             </motion.h1>
             
             <motion.p 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.35, delay: 0.05 }}
-              className="text-lg md:text-xl text-white/85 mb-8 max-w-3xl leading-relaxed"
+              initial={false}
+              className="text-base md:text-xl text-white/85 mb-6 md:mb-8 max-w-3xl leading-relaxed"
             >
               Prime Ecotek provides reliable plumbing repairs, AC servicing, soft cleaning, deep cleaning, and professional painting for villas, apartments, offices, and commercial spaces across Dubai.
             </motion.p>
 
             <motion.ul
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.35, delay: 0.08 }}
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-10 max-w-5xl"
+              initial={false}
+              className="hidden grid-cols-1 gap-3 mb-8 max-w-5xl sm:grid sm:grid-cols-2 lg:grid-cols-3 md:mb-10"
               aria-label="Prime Ecotek service benefits"
             >
               {['Same-day service booking', 'Trained maintenance technicians', 'Residential and commercial support'].map((benefit) => (
@@ -207,10 +201,8 @@ const Home = () => {
             </motion.ul>
             
             <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, delay: 0.1 }}
-              className="flex flex-wrap gap-4 mb-10"
+              initial={false}
+              className="flex flex-wrap gap-3 mb-4 md:gap-4 md:mb-10"
             >
               <Link to="/contact" className="px-8 py-4 bg-primary hover:bg-stone-800 text-white font-medium rounded text-sm uppercase tracking-wider transition-all duration-300 shadow-[0_16px_36px_rgba(111,83,55,0.24)] flex items-center gap-2">
                 Get a Free Quote <ArrowRight size={18} />
@@ -291,6 +283,8 @@ const Home = () => {
                 <img
                   src="/home/story.png"
                   alt="Prime Ecotek maintenance and cleaning services"
+                  loading="lazy"
+                  decoding="async"
                   className="h-[460px] w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/82 via-black/20 to-transparent"></div>
