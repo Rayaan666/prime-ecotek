@@ -1,17 +1,67 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Droplets, Wind, Wrench, Sparkles, PhoneCall, CheckCircle, Quote, Star, Clock, ShieldCheck, BadgeCheck, Building2 } from 'lucide-react';
+import { ArrowRight, Droplets, Wrench, PhoneCall, CheckCircle, Quote, Star, Clock, ShieldCheck, BadgeCheck, Building2, Bug, Fan, Utensils, Snowflake, SprayCan } from 'lucide-react';
 
 const Home = () => {
   const { scrollYProgress } = useScroll();
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '50%']);
   const preventNavigation = (event) => event.preventDefault();
   const featuredServices = [
-    { icon: Wrench, title: 'Plumbing Services', desc: 'Leak repairs, blocked drain clearing, pipe replacement, water heater support, and fixture installation.', image: '/home/1.png' },
-    { icon: Wind, title: 'AC Maintenance', desc: 'Preventive AC servicing, cooling checks, filter cleaning, gas checks, and fast repair visits.', image: '/home/2.png' },
-    { icon: Sparkles, title: 'Soft Cleaning', desc: 'Scheduled home, office, and commercial cleaning for daily comfort and presentation.', image: '/home/3.png' },
-    { icon: Droplets, title: 'Deep Cleaning', desc: 'Detailed kitchen, bathroom, move-in, move-out, and post-renovation cleaning services.', image: '/home/4.png' }
+    {
+      icon: Bug,
+      title: 'PEST CONTROL SERVICE',
+      desc: 'Targeted pest control treatments that protect your health, property, and reputation while helping prevent future infestations.',
+      image: '/home/services/pest-control.png'
+    },
+    {
+      icon: Droplets,
+      title: 'WATER TANK CLEANING SERVICE',
+      desc: 'Professional water tank cleaning that helps homes and businesses maintain cleaner, safer water systems across the UAE.',
+      image: '/home/services/water-tank-cleaning.png'
+    },
+    {
+      icon: Wrench,
+      title: 'GENERAL MAINTENANCE SERVICE',
+      desc: 'Dependable general maintenance for residential and commercial properties, delivered by skilled technicians at competitive rates.',
+      image: '/home/services/general-maintenance.png'
+    },
+    {
+      icon: Fan,
+      title: 'KITCHEN HOOD DUCT EXHAUST CLEANING',
+      desc: 'Certified hood, duct, and exhaust cleaning that removes grease buildup, improves airflow, and supports a safer kitchen.',
+      image: '/home/services/kitchen-hood-cleaning.png'
+    },
+    {
+      icon: Utensils,
+      title: 'GREASE TRAP CLEANING',
+      desc: 'Thorough grease trap cleaning that reduces odors, prevents blockages, and keeps commercial kitchens operating efficiently.',
+      image: '/home/services/grease-trap-cleaning.png'
+    },
+    {
+      icon: Snowflake,
+      title: 'AC MAINTENANCE AND REPAIR',
+      desc: 'Reliable AC maintenance and repair focused on efficient cooling, consistent performance, and lasting indoor comfort.',
+      image: '/home/services/ac-maintenance-repair.png'
+    },
+    {
+      icon: ShieldCheck,
+      title: 'TERMITE CONTROL SERVICE',
+      desc: 'Specialist pre- and post-construction anti-termite treatments designed to protect buildings from costly structural damage.',
+      image: '/home/services/termite-control.png'
+    },
+    {
+      icon: Building2,
+      title: 'FACADE CLEANING SERVICE',
+      desc: 'Professional rope-access facade cleaning that restores building exteriors safely, efficiently, and affordably.',
+      image: '/home/services/facade-cleaning.png'
+    },
+    {
+      icon: SprayCan,
+      title: 'DISINFECTION SERVICE',
+      desc: 'Detailed disinfection and sterilization that helps create cleaner, healthier homes, offices, and commercial facilities.',
+      image: '/home/services/disinfection.png'
+    }
   ];
   const partners = [
     { name: 'NOVA', type: 'Residential Communities' },
@@ -343,7 +393,7 @@ const Home = () => {
       </section>
 
       {/* SERVICES SECTION */}
-      <section className="relative pt-14 pb-20">
+      <section id="services" className="relative pt-14 pb-20">
         <div className="absolute right-0 top-1/2 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[150px] pointer-events-none"></div>
         <div className="container mx-auto px-6 md:px-12">
           <div
@@ -360,57 +410,37 @@ const Home = () => {
             </Link>
           </div>
 
-          <div className="space-y-10">
+          <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
             {featuredServices.map((service, i) => (
-              <div
-                key={i}
-                className={`group relative grid grid-cols-1 lg:grid-cols-[0.92fr_1.08fr] items-center gap-8 border-b border-stone-300/70 pb-10 transition-all duration-500 hover:border-primary/50 ${
-                  i % 2 === 1 ? 'lg:grid-cols-[1.08fr_0.92fr]' : ''
-                }`}
+              <article
+                key={service.title}
+                className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-stone-300/70 bg-dark-card shadow-[0_22px_65px_rgba(86,61,35,0.12)] transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-[0_28px_80px_rgba(86,61,35,0.18)]"
               >
-                <div className="absolute left-0 bottom-[-1px] h-px w-0 bg-gradient-to-r from-primary via-secondary to-transparent transition-all duration-500 group-hover:w-full"></div>
-                <div className={`relative min-h-[260px] overflow-hidden rounded-lg border border-stone-300/70 bg-dark-card shadow-[0_24px_70px_rgba(86,61,35,0.12)] ${
-                  i % 2 === 1 ? 'lg:order-2' : ''
-                }`}>
-                  {service.image ? (
-                    <img
-                      src={service.image}
-                      alt={service.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                  ) : (
-                    <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(220,38,38,0.16),rgba(241,228,208,0.86)_45%,rgba(251,246,237,0.98))]"></div>
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-tr from-dark/90 via-dark/20 to-transparent"></div>
-                  <div className="absolute left-6 top-6 flex h-16 w-16 items-center justify-center rounded-full border border-primary/30 bg-dark/80 shadow-[0_16px_40px_rgba(86,61,35,0.16)]">
-                    <service.icon className="text-primary" size={30} />
+                <div className="relative aspect-[16/10] overflow-hidden bg-stone-200">
+                  <img
+                    src={service.image}
+                    alt={`${service.title.toLowerCase()} in the UAE`}
+                    loading="eager"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div>
+                  <div className="absolute bottom-5 left-5 flex h-14 w-14 items-center justify-center rounded-full border border-white/25 bg-primary text-white shadow-[0_14px_34px_rgba(0,0,0,0.22)]">
+                    <service.icon size={25} strokeWidth={1.8} />
                   </div>
-                  <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-6">
-                    <span className="text-7xl font-heading font-bold leading-none text-primary/15">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <span className="h-px flex-1 bg-gradient-to-r from-primary/50 to-transparent"></span>
-                  </div>
+                  <span className="absolute bottom-5 right-5 font-heading text-4xl font-bold leading-none text-white/80">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
                 </div>
 
-                <div className="min-w-0 lg:px-4">
-                  <div className="mb-5 flex items-center gap-4">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-white shadow-[0_14px_30px_rgba(220,38,38,0.22)]">
-                      <service.icon size={22} />
-                    </span>
-                    <span className="text-sm font-heading font-semibold uppercase tracking-[0.24em] text-primary">
-                      Service {String(i + 1).padStart(2, '0')}
-                    </span>
-                  </div>
-                  <h4 className="mb-4 text-3xl md:text-4xl font-heading font-semibold text-light transition-colors duration-300 group-hover:text-primary">{service.title}</h4>
-                  <p className="text-lg text-stone-600 leading-relaxed mb-6 max-w-xl">{service.desc}</p>
+                <div className="flex flex-1 flex-col p-7">
+                  <h4 className="mb-4 min-h-[3.5rem] text-xl font-heading font-semibold leading-snug text-light transition-colors duration-300 group-hover:text-primary">{service.title}</h4>
+                  <p className="mb-7 flex-1 text-base leading-relaxed text-stone-600">{service.desc}</p>
                   <Link to="/services" onClick={preventNavigation} className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-stone-700 transition-all duration-300 group-hover:text-primary">
                     Learn more <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
                   </Link>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </div>
