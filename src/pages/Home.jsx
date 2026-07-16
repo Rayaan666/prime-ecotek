@@ -1,7 +1,7 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Droplets, Wrench, PhoneCall, CheckCircle, Quote, Star, Clock, ShieldCheck, BadgeCheck, Building2, Bug, Fan, Utensils, Snowflake, SprayCan } from 'lucide-react';
+import { ArrowRight, Droplets, Wrench, PhoneCall, CheckCircle, Quote, Star, Clock, ShieldCheck, BadgeCheck, Building2, Bug, Fan, Waves, Snowflake, SprayCan } from 'lucide-react';
 
 const Home = () => {
   const { scrollYProgress } = useScroll();
@@ -33,10 +33,10 @@ const Home = () => {
       image: '/home/services/kitchen-hood-cleaning.png'
     },
     {
-      icon: Utensils,
-      title: 'GREASE TRAP CLEANING',
-      desc: 'Thorough grease trap cleaning that reduces odors, prevents blockages, and keeps commercial kitchens operating efficiently.',
-      image: '/home/services/grease-trap-cleaning.png'
+      icon: Waves,
+      title: 'DRAIN LINE JETTING',
+      desc: 'High-pressure drain line jetting that clears stubborn blockages, removes buildup, and restores smooth, reliable flow.',
+      image: '/home/services/drain-line-jetting.png'
     },
     {
       icon: Snowflake,
@@ -51,10 +51,10 @@ const Home = () => {
       image: '/home/services/termite-control.png'
     },
     {
-      icon: Building2,
-      title: 'FACADE CLEANING SERVICE',
-      desc: 'Professional rope-access facade cleaning that restores building exteriors safely, efficiently, and affordably.',
-      image: '/home/services/facade-cleaning.png'
+      icon: Wrench,
+      title: 'PLUMBING SERVICE',
+      desc: 'Professional plumbing repairs and installations for leaks, fixtures, pipes, and water systems in homes and businesses.',
+      image: '/home/services/plumbing-service.png'
     },
     {
       icon: SprayCan,
@@ -63,19 +63,21 @@ const Home = () => {
       image: '/home/services/disinfection.png'
     }
   ];
-  const partners = [
-    { name: 'NOVA', type: 'Residential Communities' },
-    { name: 'AURUM', type: 'Facility Management' },
-    { name: 'MIRAGE', type: 'Retail Spaces' },
-    { name: 'VELORA', type: 'Private Properties' },
-    { name: 'CIVIC', type: 'Commercial Offices' },
-    { name: 'LUMEN', type: 'Hospitality Support' }
+  const clientTypes = [
+    'Residential Communities',
+    'Commercial Buildings',
+    'Offices',
+    'Restaurants & Cafés',
+    'Hotels & Hospitality',
+    'Retail Stores',
+    'Industrial Facilities',
+    'Property Management Companies'
   ];
   const whyChooseUs = [
     {
       icon: Clock,
       title: 'Fast Dubai Response',
-      desc: 'Quick booking for urgent plumbing repairs, AC maintenance, cleaning visits, and painting support across Dubai.'
+      desc: 'Quick booking for urgent plumbing repairs, AC maintenance, and cleaning visits across Dubai.'
     },
     {
       icon: ShieldCheck,
@@ -90,7 +92,7 @@ const Home = () => {
     {
       icon: Building2,
       title: 'Residential & Commercial',
-      desc: 'One trusted company in Dubai for plumbing, AC maintenance, soft cleaning, deep cleaning, and painting services.'
+      desc: 'One trusted company in Dubai for plumbing, AC maintenance, soft cleaning, and deep cleaning services.'
     }
   ];
   const testimonials = [
@@ -105,7 +107,7 @@ const Home = () => {
       role: 'Operations Manager, Business Bay'
     },
     {
-      quote: 'The painting work was neat, clean, and finished exactly as promised. It made our villa feel fresh again without any hassle.',
+      quote: 'The water tank cleaning was thorough, well organized, and completed exactly as promised. The team made the whole process hassle-free.',
       name: 'Nadia S.',
       role: 'Villa Resident, Jumeirah'
     },
@@ -167,9 +169,9 @@ const Home = () => {
     '@context': 'https://schema.org',
     '@type': 'HomeAndConstructionBusiness',
     name: 'Prime Ecotek',
-    description: 'Plumbing, AC maintenance, soft cleaning, deep cleaning, and painting services in Dubai, UAE.',
+    description: 'Professional plumbing, AC maintenance, and cleaning services in Dubai, UAE.',
     areaServed: ['Dubai', 'United Arab Emirates'],
-    serviceType: ['Plumbing', 'AC Maintenance', 'Soft Cleaning', 'Deep Cleaning', 'Painting Services'],
+    serviceType: ['Plumbing', 'Drain Line Jetting', 'AC Maintenance', 'Soft Cleaning', 'Deep Cleaning', 'Water Tank Cleaning', 'Pest Control'],
     url: 'https://primeecotek.com/',
     telephone: '+97141234567',
     address: {
@@ -228,14 +230,14 @@ const Home = () => {
               initial={false}
               className="text-3xl sm:text-5xl md:text-7xl font-heading font-bold text-white leading-tight mb-5 md:mb-8 max-w-5xl"
             >
-              Plumbing, AC Maintenance, Cleaning & Painting Services in <span className="text-gradient-primary">Dubai</span>
+              Plumbing, AC Maintenance &amp; Professional Cleaning Services in <span className="text-gradient-primary">Dubai</span>
             </motion.h1>
             
             <motion.p 
               initial={false}
               className="text-base md:text-xl text-white/85 mb-6 md:mb-8 max-w-3xl leading-relaxed"
             >
-              Prime Ecotek provides reliable plumbing repairs, AC servicing, soft cleaning, deep cleaning, and professional painting for villas, apartments, offices, and commercial spaces across Dubai.
+              Prime Ecotek provides reliable plumbing repairs, AC servicing, soft cleaning, and deep cleaning for villas, apartments, offices, and commercial spaces across Dubai.
             </motion.p>
 
             <motion.ul
@@ -305,13 +307,13 @@ const Home = () => {
                 Trusted Company in Dubai.
               </h2>
               <p className="text-lg text-stone-600 leading-relaxed mb-8 max-w-2xl">
-                Prime Ecotek is a Dubai-based property maintenance and cleaning company serving homes, villas, apartments, offices, retail spaces, and commercial facilities. Our team provides plumbing repairs, AC maintenance, soft cleaning, deep cleaning, and painting services with dependable scheduling, neat workmanship, and responsive support.
+                Prime Ecotek is a Dubai-based property maintenance and cleaning company serving homes, villas, apartments, offices, retail spaces, and commercial facilities. Our team provides plumbing repairs, AC maintenance, soft cleaning, and deep cleaning with dependable scheduling, neat workmanship, and responsive support.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-9">
                 {[
                   'Home maintenance in Dubai',
                   'Residential and commercial service',
-                  'Plumbing, AC, cleaning, and painting'
+                  'Plumbing, AC, and cleaning'
                 ].map((item) => (
                   <div key={item} className="flex items-center gap-3 border-t border-stone-300/80 pt-5">
                     <span className="h-2.5 w-2.5 rounded-full bg-primary shadow-[0_0_0_6px_rgba(220,38,38,0.10)]"></span>
@@ -336,7 +338,7 @@ const Home = () => {
                   alt="Prime Ecotek maintenance and cleaning services"
                   loading="lazy"
                   decoding="async"
-                  className="h-[460px] w-full object-cover"
+                  className="h-[420px] w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/82 via-black/20 to-transparent"></div>
                 <div className="absolute bottom-0 left-0 right-0 p-7">
@@ -466,12 +468,12 @@ const Home = () => {
                 Why Dubai homeowners and businesses choose Prime Ecotek.
               </h2>
               <p className="max-w-xl text-lg leading-relaxed text-stone-700">
-                Prime Ecotek brings plumbing, AC maintenance, soft cleaning, deep cleaning, and painting services together under one dependable Dubai team, making property care simpler, faster, and cleaner.
+                Prime Ecotek brings plumbing, AC maintenance, soft cleaning, and deep cleaning together under one dependable Dubai team, making property care simpler, faster, and cleaner.
               </p>
               <div className="mt-10 flex flex-wrap gap-3">
-                {['Plumbing Dubai', 'AC Maintenance Dubai', 'Cleaning Services Dubai', 'Painting Services Dubai'].map((keyword) => (
-                  <span key={keyword} className="border border-primary/25 bg-white/45 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-light">
-                    {keyword}
+                {['Flexible Scheduling', 'Clear Communication', 'Property-Safe Methods', 'Service Follow-Up'].map((benefit) => (
+                  <span key={benefit} className="border border-primary/25 bg-white/45 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-light">
+                    {benefit}
                   </span>
                 ))}
               </div>
@@ -507,8 +509,8 @@ const Home = () => {
         </div>
       </section>
 
-      {/* PARTNERS SECTION */}
-      <section className="relative overflow-hidden bg-[#fffaf2] pt-10 pb-16 md:pt-12 md:pb-20" aria-labelledby="partners-title">
+      {/* CLIENTS SECTION */}
+      <section className="relative overflow-hidden bg-[#fffaf2] pt-10 pb-16 md:pt-12 md:pb-20" aria-labelledby="clients-title">
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(220,38,38,0.04),transparent_18%,transparent_82%,rgba(220,38,38,0.04))] pointer-events-none"></div>
         <div className="relative z-10">
           <motion.div
@@ -518,8 +520,8 @@ const Home = () => {
             variants={fadeIn}
             className="mx-auto mb-12 max-w-4xl px-6 text-center md:px-12"
           >
-            <h2 id="partners-title" className="text-primary font-heading text-sm font-bold uppercase tracking-[0.45em] md:text-base">
-              Powering Services for Growing Brands
+            <h2 id="clients-title" className="text-primary font-heading text-sm font-bold uppercase tracking-[0.45em] md:text-base">
+              Our Clients
             </h2>
           </motion.div>
 
@@ -529,12 +531,12 @@ const Home = () => {
               transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
               className="flex w-max items-center justify-start gap-14 px-6 md:gap-24 md:px-12"
             >
-              {[...partners, ...partners, ...partners].map((partner, i) => (
+              {[...clientTypes, ...clientTypes, ...clientTypes].map((clientType, i) => (
                 <h3
-                  key={`${partner.name}-${i}`}
+                  key={`${clientType}-${i}`}
                   className="shrink-0 font-heading text-xl font-black uppercase tracking-[0.22em] text-black md:text-2xl lg:text-3xl"
                 >
-                  {partner.name}
+                  {clientType}
                 </h3>
               ))}
             </motion.div>
@@ -640,13 +642,13 @@ const Home = () => {
             id="dubai-services-cta-title"
             className="mx-auto mb-6 max-w-5xl font-heading text-4xl font-bold leading-tight text-white md:text-5xl"
           >
-            Book Plumbing, AC Maintenance, Cleaning & Painting Services in Dubai
+            Book Plumbing, AC Maintenance &amp; Cleaning Services in Dubai
           </motion.h2>
           <motion.p 
             initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeIn}
             className="mx-auto mb-8 max-w-3xl text-lg leading-relaxed text-white/82"
           >
-            Prime Ecotek helps Dubai homes, villas, apartments, offices, shops, and commercial facilities with reliable plumbing repairs, AC servicing, soft cleaning, deep cleaning, and painting support.
+            Prime Ecotek helps Dubai homes, villas, apartments, offices, shops, and commercial facilities with reliable plumbing repairs, AC servicing, soft cleaning, and deep cleaning.
           </motion.p>
           <motion.div
             initial="hidden"
@@ -661,7 +663,7 @@ const Home = () => {
             <span className="text-primary">/</span>
             <span>Deep Cleaning Dubai</span>
             <span className="text-primary">/</span>
-            <span>Painting Services Dubai</span>
+            <span>Drain Line Jetting Dubai</span>
           </motion.div>
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeIn} className="flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Link to="/contact" onClick={preventNavigation} className="inline-flex items-center justify-center gap-3 bg-primary px-9 py-4 font-heading text-sm font-bold uppercase tracking-widest text-white shadow-[0_18px_42px_rgba(220,38,38,0.28)] transition-colors hover:bg-white hover:text-primary">

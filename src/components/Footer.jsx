@@ -22,7 +22,7 @@ const Footer = () => {
               />
             </Link>
             <p className="text-stone-600 mb-4 leading-relaxed">
-              Trusted company in Dubai for plumbing, AC maintenance, soft cleaning, deep cleaning, and painting services for homes and businesses.
+              Trusted company in Dubai for plumbing, AC maintenance, soft cleaning, and deep cleaning services for homes and businesses.
             </p>
             <div className="flex gap-4">
               <a href="#" onClick={preventNavigation} className="w-10 h-10 rounded bg-dark flex items-center justify-center text-stone-600 hover:bg-primary hover:text-white transition-colors shadow-sm">
@@ -64,7 +64,7 @@ const Footer = () => {
                 'AC Maintenance',
                 'Soft Cleaning',
                 'Deep Cleaning',
-                'Painting Services'
+                'Drain Line Jetting'
               ].map((service) => (
                 <li key={service}>
                   <Link to="/services" onClick={preventNavigation} className="text-stone-600 hover:text-primary transition-colors flex items-center gap-2">
